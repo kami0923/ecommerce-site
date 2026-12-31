@@ -1,6 +1,7 @@
 import { Container } from '@/components/common/Container'
 import { Clock, Mail, MapPin, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { contact } from '@/lib/contact'
 
 const footerLinks = [
   {
@@ -16,13 +17,12 @@ const footerLinks = [
     links: [
       { label: 'About Us', href: '/about' },
       { label: 'Contact', href: '/contact' },
-      { label: 'Visit Office', href: '/contact' },
     ],
   },
   {
     title: 'Support',
     links: [
-      { label: 'WhatsApp Support', href: 'https://wa.me/923066330833' },
+      { label: 'Send a Message', href: '/contact' },
       { label: 'Retail Partnership', href: '/contact' },
       { label: 'Brand Collaboration', href: '/contact' },
     ],
@@ -30,14 +30,10 @@ const footerLinks = [
 ]
 
 const storeInfo = [
-  {
-    icon: MapPin,
-    label: 'Plot# 4&5, D-Markaz, D-Block, Gulberg Residencia, Islamabad',
-    href: 'https://www.google.com/maps/search/?api=1&query=Plot%23%204%265%2C%20D-Markaz%2C%20D-Block%2C%20Gulberg%20Residencia%2C%20Islamabad',
-  },
-  { icon: Phone, label: '+92 306 6330833', href: 'tel:+923066330833' },
-  { icon: Mail, label: 'hcollection130@gmail.com', href: 'mailto:hcollection130@gmail.com' },
-  { icon: Clock, label: 'Open daily, 11:00 AM - 10:00 PM' },
+  { icon: MapPin, label: contact.address },
+  { icon: Phone, label: contact.phone },
+  { icon: Mail, label: contact.email },
+  { icon: Clock, label: contact.hours },
 ]
 
 export const Footer = () => {
@@ -60,27 +56,15 @@ export const Footer = () => {
               <div className="space-y-3">
                 {storeInfo.map((item) => {
                   const Icon = item.icon
-                  const content = (
-                    <span className="flex gap-3 text-sm leading-relaxed text-gray-600 transition hover:text-primary">
+                  return (
+                    <p key={item.label} className="flex gap-3 text-sm leading-relaxed text-gray-600">
                       <Icon size={18} className="mt-0.5 shrink-0 text-accent" />
                       {item.label}
-                    </span>
-                  )
-
-                  return item.href ? (
-                    <a
-                      key={item.label}
-                      href={item.href}
-                      target={item.href.startsWith('http') ? '_blank' : undefined}
-                      rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    >
-                      {content}
-                    </a>
-                  ) : (
-                    <div key={item.label}>{content}</div>
+                    </p>
                   )
                 })}
               </div>
+              <p className="mt-4 text-sm text-gray-600">Sample contact details.</p>
             </div>
           </div>
 

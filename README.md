@@ -8,7 +8,7 @@ The website for Hoorain’s Collection, a partner programme that helps women sta
 - **Home** - Hero section, brand story, featured collections, value propositions, Instagram gallery, newsletter
 - **About** - Company vision/mission, core values
 - **Opportunities** (`/shop`) - Partner, wholesale and donor options
-- **Contact** - Contact form, location map, WhatsApp CTA, social links
+- **Contact** - Contact form and sample contact details
 - **404** - Custom not found page
 
 ### Design Elements

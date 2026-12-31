@@ -95,7 +95,7 @@ export const Newsletter = () => {
 
           {failed && (
             <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-center text-sm text-red-700">
-              Your request couldn’t be sent. Please try again, or message us on WhatsApp.
+              Your request couldn’t be sent. Please try again in a few minutes.
             </p>
           )}
 
