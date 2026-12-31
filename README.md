@@ -307,7 +307,7 @@ Feel free to submit issues and enhancement requests!
 
 ## 📞 Support
 
-For questions or support, contact: hcollection130@gmail.com
+For questions or support, use the contact page on the site.
 
 ---
 
