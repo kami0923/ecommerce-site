@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom'
 import { Container } from '@/components/common/Container'
 import { Button } from '@/components/common/Button'
 import { FadeUp } from '@/components/animations/FadeUp'
@@ -25,6 +26,8 @@ const registrations = ['Akhtar Khanum', 'PMYD', 'Sharakat', 'Rawalpindi Chamber'
 const brands = ['Sapphire', 'Saya', 'Batik', 'Khaadi']
 
 export const Shop = () => {
+  const navigate = useNavigate()
+
   return (
     <main className="pt-20">
       <section className="bg-secondary py-16 lg:py-24">
@@ -35,7 +38,7 @@ export const Shop = () => {
               Partnership and growth platform
             </div>
             <h1 className="text-5xl text-primary md:text-6xl lg:text-7xl">
-              Build income from home with H Collection
+              Build income from home with Hoorain’s Collection
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-gray-600">
               We empower women to start home-based businesses with zero investment,
@@ -43,10 +46,10 @@ export const Shop = () => {
               retailers as a wholesale partner.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <Button size="lg" onClick={() => window.location.href = '/contact'}>
+              <Button size="lg" onClick={() => navigate('/contact')}>
                 Join as Partner
               </Button>
-              <Button size="lg" variant="outline" onClick={() => window.location.href = '/contact'}>
+              <Button size="lg" variant="outline" onClick={() => navigate('/contact')}>
                 Support as Donor
               </Button>
             </div>
@@ -85,7 +88,7 @@ export const Shop = () => {
                 </div>
                 <h2 className="text-4xl text-primary">Registered and connected with trusted organizations</h2>
                 <p className="mt-4 leading-relaxed text-gray-600">
-                  H Collection is building credibility through respected development,
+                  Hoorain’s Collection is building credibility through respected development,
                   business, and community organizations.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">

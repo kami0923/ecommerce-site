@@ -28,18 +28,18 @@ export const Navbar = () => {
     >
       <Container>
         <nav className="flex h-16 items-center justify-between gap-4 md:h-20">
-          <Link to="/" className="group flex items-center gap-3" onClick={() => setIsOpen(false)}>
+          <Link to="/" aria-label="Hoorain’s Collection, home" className="group flex items-center gap-3" onClick={() => setIsOpen(false)}>
             <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-gray-200 bg-white shadow-sm transition group-hover:shadow-md">
               <img
                 src="/images/logo.png"
-                alt="H Collection"
+                alt=""
                 className="h-9 w-9 object-contain"
                 decoding="async"
               />
             </span>
-            <span className="hidden leading-tight sm:block">
+            <span className="leading-tight">
               <span className="block font-serif text-xl font-bold text-primary">
-                H Collection
+                Hoorain’s
               </span>
               <span className="block text-[11px] font-semibold uppercase tracking-[0.24em] text-accent">
                 Collection
@@ -47,7 +47,7 @@ export const Navbar = () => {
             </span>
           </Link>
 
-          <div className="hidden items-center rounded-full border border-gray-200 bg-secondary/70 p-1 md:flex">
+          <div className="hidden items-center rounded-full border border-gray-200 bg-secondary/70 p-1 lg:flex">
             {navLinks.map((link) => (
               <NavLink
                 key={link.href}
@@ -69,15 +69,15 @@ export const Navbar = () => {
           <div className="flex items-center gap-2">
             <Link
               to="/shop"
-className="relative hidden items-center gap-2 rounded-full bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition hover:bg-gray-800 md:inline-flex"
+              className="relative hidden items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-md transition hover:bg-primary/85 lg:inline-flex"
             >
               <Handshake size={18} />
               Partner With Us
             </Link>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-primary transition hover:bg-secondary md:hidden"
-              aria-label="Toggle menu"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-primary transition hover:bg-secondary lg:hidden"
+              aria-label={isOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={isOpen}
             >
               {isOpen ? <X size={22} /> : <Menu size={22} />}
@@ -92,7 +92,7 @@ className="relative hidden items-center gap-2 rounded-full bg-gray-900 px-5 py-2
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            className="border-t border-gray-200 bg-white/95 shadow-lg backdrop-blur-xl md:hidden"
+            className="border-t border-gray-200 bg-white/95 shadow-lg backdrop-blur-xl lg:hidden"
           >
             <Container>
               <div className="py-4">

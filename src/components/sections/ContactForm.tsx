@@ -51,10 +51,10 @@ export const ContactForm = () => {
 
       setIsSubmitted(true)
       reset()
-      setTimeout(() => setIsSubmitted(false), 3000)
+      setTimeout(() => setIsSubmitted(false), 8000)
     } catch (error) {
-      const reason = error instanceof Error ? error.message : 'Please try again or message us on WhatsApp.'
-      setSubmitError(reason)
+      console.error('Contact form failed:', error)
+      setSubmitError('Your message couldn’t be sent. Please try again, or message us on WhatsApp.')
     }
   }
 
@@ -131,7 +131,7 @@ export const ContactForm = () => {
                 href="https://wa.me/923066330833"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-green-600 px-5 py-4 font-semibold text-white transition hover:bg-green-700"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-green-700 px-5 py-4 font-semibold text-white transition hover:bg-green-800"
               >
                 <MessageCircle size={19} />
                 Chat on WhatsApp
@@ -194,7 +194,8 @@ export const ContactForm = () => {
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="p-4 bg-green-100 border border-green-300 rounded-lg text-green-700 text-center"
+                  role="status"
+                  className="mt-5 p-4 bg-green-100 border border-green-300 rounded-lg text-green-700 text-center"
                 >
                   Thanks for reaching out! We'll get back to you soon.
                 </motion.div>
@@ -204,6 +205,7 @@ export const ContactForm = () => {
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
+                  role="alert"
                   className="mt-5 rounded-lg border border-red-200 bg-red-50 p-4 text-center text-sm text-red-700"
                 >
                   {submitError}

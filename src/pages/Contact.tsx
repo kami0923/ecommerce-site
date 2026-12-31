@@ -16,7 +16,7 @@ export const Contact = () => {
               Islamabad boutique support
             </div>
             <h1 className="text-5xl text-primary md:text-6xl lg:text-7xl">
-              Visit, call, or message H Collection
+              Visit, call, or message Hoorain’s Collection
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-gray-600 md:text-xl">
               Whether you want to join from home, partner as a retailer, collaborate
@@ -43,7 +43,7 @@ export const Contact = () => {
                 href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 rounded-lg bg-gray-800 px-5 py-3 font-semibold text-white transition hover:bg-gray-600"
+                className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 font-semibold text-white transition hover:bg-primary/85"
               >
                 <Navigation size={18} />
                 Open Directions
@@ -53,7 +53,7 @@ export const Contact = () => {
             <FadeUp delay={0.3}>
               <div className="h-[420px] overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
                 <iframe
-                  title="H Collection location"
+                  title="Hoorain’s Collection location"
                   src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
                   width="100%"
                   height="100%"
