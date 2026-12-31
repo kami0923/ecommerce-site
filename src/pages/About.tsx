@@ -2,7 +2,6 @@ import { Container } from '@/components/common/Container'
 import { FadeUp } from '@/components/animations/FadeUp'
 import { StaggerContainer } from '@/components/animations/StaggerContainer'
 import { Card } from '@/components/common/Card'
-import { Timeline } from '@/components/sections/Timeline'
 import { Newsletter } from '@/components/sections/Newsletter'
 import { motion } from 'framer-motion'
 
@@ -33,7 +32,7 @@ export const About = () => {
         <Container>
           <FadeUp delay={0.2} className="max-w-3xl mx-auto text-center">
             <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold text-primary mb-6">
-              About H Collection
+              About Hoorain’s Collection
             </h1>
             <p className="text-lg md:text-xl text-gray-600 leading-relaxed">
               We are a women empowerment and wholesale platform helping families
@@ -117,9 +116,6 @@ export const About = () => {
           </StaggerContainer>
         </Container>
       </section>
-
-      {/* Timeline */}
-      <Timeline />
 
       {/* Newsletter */}
       <Newsletter />

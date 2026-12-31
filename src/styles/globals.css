@@ -1,5 +1,12 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap');
+
+/* Tailwind 4 reads theme values from here. tailwind.config is not loaded. */
+@theme {
+  --color-primary: #121212;
+  --color-background: #ffffff;
+  --color-secondary: #f5f3ef;
+  --color-accent: #756b65;
+}
 
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Cormorant Garamond', serif !important;
@@ -8,3 +15,12 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.15;
 }
 
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}

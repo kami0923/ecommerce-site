@@ -21,7 +21,7 @@ const collections = [
     id: 3,
     name: 'Brand Collaborations',
     description: 'Access to trusted fashion brands',
-    image: "/images/optimized/image3.jpg",
+    image: "/images/optimized/insta3.jpg",
   },
   {
     id: 4,
@@ -37,7 +37,7 @@ export const FeaturedCollections = () => {
       <Container>
         <FadeUp delay={0.2} className="mb-16">
           <h2 className="font-serif text-4xl md:text-5xl font-bold text-primary mb-4 text-center">
-            What H Collection Does
+            What Hoorain’s Collection Does
           </h2>
           <p className="text-center text-gray-600 text-lg max-w-2xl mx-auto">
             We connect women, retailers, donors, and brands through a practical empowerment model.
@@ -48,7 +48,7 @@ export const FeaturedCollections = () => {
           {collections.map((collection) => (
             <motion.div
               key={collection.id}
-              className="group cursor-pointer"
+              className="group"
               whileHover={{ y: -10 }}
               variants={{
                 hidden: { opacity: 0, y: 20 },

@@ -4,25 +4,39 @@ import { FadeUp } from '@/components/animations/FadeUp'
 import { Button } from '@/components/common/Button'
 import { Mail, Check } from 'lucide-react'
 import { motion } from 'framer-motion'
+import emailjs from '@emailjs/browser'
 
 export const Newsletter = () => {
   const [email, setEmail] = useState('')
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
+  const [failed, setFailed] = useState(false)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsLoading(true)
+    setFailed(false)
 
-    // Simulate API call
-    setTimeout(() => {
+    try {
+      // Uses the contact form's email service, so the request reaches the same inbox.
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        {
+          name: 'Newsletter signup',
+          email,
+          subject: 'Newsletter signup',
+          message: `Please add ${email} to the updates list.`,
+        },
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+      )
+      setEmail('')
       setIsSubmitted(true)
+    } catch {
+      setFailed(true)
+    } finally {
       setIsLoading(false)
-      setTimeout(() => {
-        setEmail('')
-        setIsSubmitted(false)
-      }, 3000)
-    }, 1000)
+    }
   }
 
   return (
@@ -51,6 +65,8 @@ export const Newsletter = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
+              aria-label="Email address"
+              autoComplete="email"
               required
               disabled={isSubmitted}
               className="flex-1 px-6 py-4 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-primary disabled:bg-gray-100"
@@ -70,13 +86,20 @@ export const Newsletter = () => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               className="flex items-center justify-center gap-2 text-accent font-medium"
+              role="status"
             >
               <Check size={20} />
-              Thanks for subscribing!
+              Thanks. We have your request.
             </motion.div>
           )}
 
-          <p className="text-center text-sm text-gray-400 mt-6">
+          {failed && (
+            <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-center text-sm text-red-700">
+              Your request couldn’t be sent. Please try again in a few minutes.
+            </p>
+          )}
+
+          <p className="text-center text-sm text-gray-500 mt-6">
             We respect your privacy. Unsubscribe at any time.
           </p>
         </FadeUp>

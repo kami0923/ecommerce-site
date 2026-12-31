@@ -26,7 +26,7 @@ export const BrandStory = () => {
                 A Platform for Women-Led Growth
               </h2>
               <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-                H Collection helps women start and grow home-based fashion businesses
+                Hoorain’s Collection helps women start and grow home-based fashion businesses
                 without stock investment, financial risk, or complicated setup.
               </p>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">

@@ -1,14 +1,14 @@
-# Premium Luxury Fashion Brand Website
+# Hoorain’s Collection
 
-A modern, production-ready React website showcasing a premium luxury fashion brand. Built with React 18, Vite, TypeScript, Tailwind CSS, and Framer Motion.
+The website for Hoorain’s Collection, a partner programme that helps women start home-based fashion businesses and supplies retailers with wholesale fashion. Built with React 19, Vite, TypeScript, Tailwind CSS, and Framer Motion.
 
 ## 🎨 Features
 
 ### Pages
 - **Home** - Hero section, brand story, featured collections, value propositions, Instagram gallery, newsletter
-- **About** - Company vision/mission, core values, animated timeline, brand history
-- **Shop** - Coming soon page with countdown timer, product teasers, email subscription
-- **Contact** - Contact form, location map, WhatsApp CTA, social links
+- **About** - Company vision/mission, core values
+- **Opportunities** (`/shop`) - Partner, wholesale and donor options
+- **Contact** - Contact form and sample contact details
 - **404** - Custom not found page
 
 ### Design Elements
@@ -142,7 +142,7 @@ The dev server runs on `http://localhost:5173`
 
 ## 🎯 Tech Stack
 
-- **React 18** - UI library
+- **React 19** - UI library
 - **Vite** - Next-gen build tool (3x faster)
 - **TypeScript** - Type safety
 - **Tailwind CSS v4** - Utility-first CSS
@@ -181,9 +181,11 @@ Custom colors and animations extended in `tailwind.config.ts`
 `@/` resolves to `src/` for clean imports
 
 ### Environment Variables
-Create `.env` file if needed:
+The contact and newsletter forms send through EmailJS. Create a `.env` file with:
 ```
-VITE_API_URL=https://api.example.com
+VITE_EMAILJS_SERVICE_ID=
+VITE_EMAILJS_TEMPLATE_ID=
+VITE_EMAILJS_PUBLIC_KEY=
 ```
 
 ## 📱 Responsive Breakpoints
@@ -305,7 +307,7 @@ Feel free to submit issues and enhancement requests!
 
 ## 📞 Support
 
-For questions or support, contact: hello@luxurybrand.com
+For questions or support, use the contact page on the site.
 
 ---
 
